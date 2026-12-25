@@ -17,7 +17,7 @@ and on top of that:
 
 - SuiteCRM configurations:
    
-   - SuiteCRM 8.10.2 is installed from the official upstream release archive
+   - SuiteCRM 8.10.4 is installed from the official upstream release archive
      in /var/www/suitecrm.
    - Includes a cron job that runs the supported SuiteCRM scheduler every
      minute.

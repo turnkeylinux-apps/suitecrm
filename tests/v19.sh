@@ -12,7 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-test "$(tr -d '[:space:]' < "$WEBROOT/VERSION")" = 8.10.2
+test "$(tr -d '[:space:]' < "$WEBROOT/VERSION")" = 8.10.4
 php -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);'
 systemctl is-active --quiet apache2
 systemctl is-active --quiet mariadb
@@ -146,7 +146,7 @@ grep -Fq '* * * * * www-data /usr/bin/php /var/www/suitecrm/bin/console schedule
 bash -n /usr/lib/confconsole/plugins.d/System_Settings/suitecrm_permissions.sh
 test -x /usr/local/sbin/suitecrm-update
 suitecrm-update --check > "$tmp/updater"
-grep -q '^installed_version=8\.10\.2$' "$tmp/updater"
+grep -q '^installed_version=8\.10\.4$' "$tmp/updater"
 grep -q '^channel=stable$' "$tmp/updater"
 grep -Eq '^status=(up-to-date|update-available|newer-than-channel)$' "$tmp/updater"
 grep -Eq '^integrity=sha256:[0-9a-f]{64}$' "$tmp/updater"
@@ -155,11 +155,11 @@ eligible_version=$(sed -n 's/^eligible_version=//p' "$tmp/updater")
 
 install -d -m 0755 "$(dirname "$TKL_TEST_RESULT")"
 cat > "$TKL_TEST_RESULT" <<EOF
-package_source=official SuiteCRM-Core v8.10.2 production release archive
-installed_version=8.10.2
+package_source=official SuiteCRM-Core v8.10.4 production release archive
+installed_version=8.10.4
 runtime_checks=HTTPS assets, admin login, Account create/read, MariaDB row, scheduler and cleanup passed
 updater_command=suitecrm-update --check
 updater_result=$updater_status; eligible=$eligible_version
 updater_channel=official SuiteCRM stable GitHub release channel
-integrity_evidence=build pin and official release metadata SHA-256 ac4693d10ea2d6cd20b3256098781d134599d88878fb24e8dc127038d624f5a8
+integrity_evidence=build pin and official release metadata SHA-256 56048048c07be8ed88006fbdf1802fe31568a8a80f4f72963e9374bf19451556
 EOF
