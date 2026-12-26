@@ -1,3 +1,12 @@
+turnkey-suitecrm-19.1.2 (1) turnkey; urgency=medium
+
+  * Update SuiteCRM from 8.10.2 to 8.10.4, with the critical security fixes of
+    8.10.3 and the fixes for its regressions.
+  * Behind a reverse proxy SuiteCRM now needs the proxy address in
+    'trusted_proxy_ips' (config_override.php).
+
+ -- Daniele Lolli (UncleDan) <github@uncledan.it>  Sat, 26 Dec 2026 09:00:00 +0100
+
 turnkey-suitecrm-19.1.1 (1) turnkey; urgency=high
 
   * Generate a unique machine ID when a fresh installation starts, so

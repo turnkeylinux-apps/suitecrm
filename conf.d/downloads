@@ -1,8 +1,8 @@
 #!/bin/bash -e
 
-VERSION=8.10.2
+VERSION=8.10.4
 URL="https://github.com/SuiteCRM/SuiteCRM-Core/releases/download/v${VERSION}/SuiteCRM-${VERSION}.zip"
-SHA256=ac4693d10ea2d6cd20b3256098781d134599d88878fb24e8dc127038d624f5a8
+SHA256=56048048c07be8ed88006fbdf1802fe31568a8a80f4f72963e9374bf19451556
 DEST="/usr/local/src/SuiteCRM-${VERSION}.zip"
 
 proxy=()
